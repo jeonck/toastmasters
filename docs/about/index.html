@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About this site | Toastmasters Notes</title>
+<meta name="title-en" content="About this site | Toastmasters Notes"><meta name="title-ko" content="이 사이트에 대해 | 토스트마스터즈 노트">
+<script>(function(){try{var d=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tm-lang')||'ko';if(l!=='en'&&l!=='ko')l='ko';d.dataset.lang=l;d.lang=l;var t=document.querySelector('meta[name=title-'+l+']');if(t)document.title=t.content}catch(e){}})()</script>
+<link rel="stylesheet" href="/toastmasters/site.css"><link rel="stylesheet" href="/toastmasters/portal.css"><script src="/toastmasters/lang.js" defer></script></head>
+<body><a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="ko">본문으로 건너뛰기</span>
+</a>
+<header class="site-header wrap"><a class="brand" href="/toastmasters/" aria-label="Toastmasters Notes"><span class="brand-mark" aria-hidden="true">TM</span><span>Toastmasters Notes<span class="brand-sub">BIWEEKLY FRIDAY · ZOOM</span></span></a>
+<nav aria-label="Main"><a href="/toastmasters/meetings/"><span data-l="en">Meetings</span><span data-l="ko">모임 기록</span>
+</a><a href="/toastmasters/expressions/"><span data-l="en">Expressions</span><span data-l="ko">표현 은행</span>
+</a><a href="/toastmasters/roles/"><span data-l="en">Roles</span><span data-l="ko">역할 가이드</span>
+</a><a href="/toastmasters/search/"><span data-l="en">Search</span><span data-l="ko">검색</span>
+</a><a href="/toastmasters/about/"><span data-l="en">About</span><span data-l="ko">안내</span>
+</a>
+<button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" aria-label="Switch language / 언어 전환"><span data-lang-opt="en">EN</span><span data-lang-opt="ko">한</span></button></nav>
+<nav class="category-nav" aria-label="Formats"><a href="/toastmasters/formats/table-topics/"><span data-l="en">Table Topics</span><span data-l="ko">테이블토픽</span>
+
+</a><a href="/toastmasters/formats/prepared-speech/"><span data-l="en">Prepared Speech</span><span data-l="ko">준비 스피치</span>
+
+</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/toastmasters/"><span data-l="en">← Home</span><span data-l="ko">← 홈</span>
+</a>
+<header class="article-header"><p class="eyebrow">TOASTMASTERS NOTES</p><h1><span data-l="en">About this site</span><span data-l="ko">이 사이트에 대해</span>
+
+</h1><p class="article-description"><span data-l="en">What it is, and how to add a new meeting.</span><span data-l="ko">무엇을 위한 사이트인지, 새 모임을 어떻게 추가하는지.</span>
+
+</p>
+</header>
+
+
+<div class="article-content"><div data-l="en" lang="en">
+<h2 id="what-this-is">What this is</h2>
+<p>A personal notebook for our biweekly Friday Toastmasters meetings on Zoom. Each meeting has a table-topic or speech theme, and roles are shared out — Toastmaster, Grammarian, Evaluators and so on. Here I keep what was said, what was good, and the phrases I want to start using myself.</p>
+<h2 id="add-a-meeting">Add a meeting</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>hugo new meetings/2026-01-02-new-year-goals
+</span></span></code></pre></div><p>Fill in the front matter (roles, speakers, expressions) and write the notes under the English and Korean blocks. Run <code>hugo server</code> to preview, <code>hugo</code> to rebuild <code>docs/</code>.</p>
+<h2 id="two-languages-one-file">Two languages, one file</h2>
+<p>Wrap text in <code>{{&lt; en &gt;}}</code> … <code>{{&lt; /en &gt;}}</code> and the Korean twin in <code>ko</code>. The <strong>EN / 한</strong> switch in the header shows one language at a time and remembers your choice.</p>
+</div>
+<div data-l="ko" lang="ko">
+<h2 id="무엇인가요">무엇인가요</h2>
+<p>격주 금요일 줌으로 모이는 토스트마스터즈 모임의 개인 노트입니다. 모임마다 테이블토픽이나 스피치 주제가 있고, 마스터·그래머리안·평가자 같은 역할을 나눕니다. 무슨 말이 오갔는지, 무엇이 좋았는지, 내가 쓰고 싶은 표현을 이곳에 모읍니다.</p>
+<h2 id="모임-추가하기">모임 추가하기</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>hugo new meetings/2026-01-02-new-year-goals
+</span></span></code></pre></div><p>front matter(역할, 발표자, 표현)를 채우고, 영어 블록과 한글 블록에 노트를 적습니다. <code>hugo server</code>로 미리 보고, <code>hugo</code>로 <code>docs/</code>를 다시 만듭니다.</p>
+<h2 id="한-파일-두-언어">한 파일, 두 언어</h2>
+<p>영어 글은 <code>{{&lt; en &gt;}}</code> … <code>{{&lt; /en &gt;}}</code>, 한글 짝은 <code>ko</code>로 감쌉니다. 헤더의 <strong>EN / 한</strong> 버튼이 한 번에 한 언어만 보여 주고, 선택을 기억합니다.</p>
+</div>
+</div>
+
+</article>
+<aside class="article-sidebar"><details open><summary><span data-l="en">On this page</span><span data-l="ko">이 글의 순서</span>
+</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-this-is">What this is</a></li>
+    <li><a href="#add-a-meeting">Add a meeting</a></li>
+    <li><a href="#two-languages-one-file">Two languages, one file</a></li>
+    <li><a href="#무엇인가요">무엇인가요</a></li>
+    <li><a href="#모임-추가하기">모임 추가하기</a></li>
+    <li><a href="#한-파일-두-언어">한 파일, 두 언어</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p><span data-l="en">Personal learning notes from our club&#39;s Zoom meetings.</span><span data-l="ko">클럽 줌 모임에서 배운 내용을 정리한 개인 학습 노트입니다.</span>
+</p><p class="mono">HUGO / STATIC SITE</p></footer></body></html>

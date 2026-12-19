@@ -1,0 +1,6 @@
+{{ define "main" }}<section class="list-page wrap"><p class="eyebrow">SEARCH</p><h1>{{ partial "ptitle.html" . }}</h1>{{ partial "search-form.html" . }}
+<p class="search-status" id="status" role="status" aria-live="polite"><span data-l="en"><span class="n"></span> results</span><span data-l="ko"><span class="n"></span>개 결과</span></p><noscript>Search needs JavaScript. / 검색에는 JavaScript가 필요합니다.</noscript>
+<div class="search-results">
+{{ range (where site.RegularPages "Section" "meetings").ByDate.Reverse }}<article class="search-result row" data-kind="meeting" data-text="{{ lower (printf "%s %s %s %s" .Title (.Params.title_ko | default "") .Description .Plain) }}"><p class="result-category">{{ partial "t.html" (dict "en" "Meeting" "ko" "모임") }} · {{ .Date.Format "2006-01-02" }}</p><h2><a href="{{ .RelPermalink }}">{{ partial "ptitle.html" . }}</a></h2><p>{{ partial "pdesc.html" . }}</p></article>{{ end }}
+{{ range partial "all-expressions.html" . }}{{ partial "expression-card.html" . }}{{ end }}
+</div></section><script src="{{ "filter.js" | relURL }}" defer></script>{{ end }}

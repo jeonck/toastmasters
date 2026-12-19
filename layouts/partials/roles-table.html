@@ -1,0 +1,4 @@
+{{ $roles := .Params.roles }}{{ if $roles }}
+<table class="roles-table"><thead><tr><th>{{ partial "t.html" (dict "en" "Role" "ko" "역할") }}</th><th>{{ partial "t.html" (dict "en" "Who" "ko" "담당") }}</th></tr></thead><tbody>
+{{ range hugo.Data.roles }}{{ $v := index $roles .key }}{{ if $v }}<tr><td>{{ partial "t.html" (dict "en" .en "ko" .ko) }}</td><td>{{ if reflect.IsSlice $v }}{{ delimit $v ", " }}{{ else }}{{ $v }}{{ end }}</td></tr>{{ end }}{{ end }}
+</tbody></table>{{ end }}

@@ -1,0 +1,13 @@
+# 표현 은행의 분류. 표현의 type: 값으로 쓴다.
+- key: native
+  en: Native phrase
+  ko: 원어민 표현
+- key: great
+  en: Great line
+  ko: 훌륭한 표현
+- key: upgrade
+  en: Upgrade
+  ko: 더 나은 표현
+- key: grammar
+  en: Grammar fix
+  ko: 문법 교정

@@ -1,0 +1,15 @@
+{{ define "main" }}{{ $meeting := eq .Section "meetings" }}<div class="article-shell wrap"><article>
+{{ if $meeting }}<a class="back-link" href="{{ (site.GetPage "/meetings").RelPermalink }}">{{ partial "t.html" (dict "en" "← All meetings" "ko" "← 전체 모임 기록") }}</a>{{ else }}<a class="back-link" href="{{ site.Home.RelPermalink }}">{{ partial "t.html" (dict "en" "← Home" "ko" "← 홈") }}</a>{{ end }}
+<header class="article-header"><p class="eyebrow">{{ if $meeting }}{{ .Date.Format "2006-01-02" }} · {{ .Date.Format "Mon" | upper }}{{ else }}TOASTMASTERS NOTES{{ end }}</p><h1>{{ partial "ptitle.html" . }}</h1><p class="article-description">{{ partial "pdesc.html" . }}</p>
+{{ if $meeting }}<p class="small-note">{{ range .GetTerms "formats" }}<a class="state" href="{{ .RelPermalink }}">{{ partial "ptitle.html" . }}</a> {{ end }}</p>{{ end }}</header>
+{{ if .Params.sample }}<p class="notice">{{ partial "t.html" (dict "en" "SAMPLE — placeholder content showing the layout. Copy it with `hugo new meetings/YYYY-MM-DD-topic` and replace." "ko" "샘플 — 레이아웃을 보여 주는 예시입니다. `hugo new meetings/YYYY-MM-DD-주제` 로 새 기록을 만들어 채우세요.") }}</p>{{ end }}
+{{ if $meeting }}
+{{ with .Params.theme }}<p class="meta-line"><strong>{{ partial "t.html" (dict "en" "Theme" "ko" "테마") }}</strong> · {{ partial "t.html" (dict "en" . "ko" ($.Params.theme_ko | default .)) }}</p>{{ end }}
+{{ with .Params.word_of_the_day }}<p class="meta-line"><strong>{{ partial "t.html" (dict "en" "Word of the Day" "ko" "오늘의 단어") }}</strong> · <span lang="en">{{ .word }}</span> — {{ partial "t.html" (dict "en" (.meaning | default "") "ko" (.meaning_ko | default .meaning | default "")) }}{{ with .example }} <em lang="en">“{{ . }}”</em>{{ end }}</p>{{ end }}
+{{ partial "roles-table.html" . }}
+{{ with .Params.speakers }}<table class="roles-table"><thead><tr><th>{{ partial "t.html" (dict "en" "Speaker" "ko" "발표자") }}</th><th>{{ partial "t.html" (dict "en" "Speech" "ko" "스피치") }}</th><th>{{ partial "t.html" (dict "en" "Time" "ko" "시간") }}</th><th>{{ partial "t.html" (dict "en" "Evaluator" "ko" "평가자") }}</th></tr></thead><tbody>{{ range . }}<tr><td>{{ .name }}</td><td>{{ partial "t.html" (dict "en" (.title | default "") "ko" (.title_ko | default .title | default "")) }}</td><td>{{ .minutes }}</td><td>{{ .evaluator }}</td></tr>{{ end }}</tbody></table>{{ end }}
+{{ end }}
+<div class="article-content">{{ .Content }}</div>
+{{ if and $meeting .Params.expressions }}<section class="meeting-expressions"><h2>{{ partial "t.html" (dict "en" "Expressions from this meeting" "ko" "이번 모임의 표현") }}</h2><div class="expr-grid">{{ $p := . }}{{ range .Params.expressions }}{{ partial "expression-card.html" (dict "e" . "page" $p) }}{{ end }}</div></section>{{ end }}
+</article>
+<aside class="article-sidebar"><details open><summary>{{ partial "t.html" (dict "en" "On this page" "ko" "이 글의 순서") }}</summary>{{ .TableOfContents }}</details></aside></div>{{ end }}

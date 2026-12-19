@@ -1,0 +1,11 @@
+{{ $e := .e }}{{ $p := .page }}
+{{ $type := index (where hugo.Data.expression_types "key" $e.type) 0 }}
+{{ $text := "" }}{{ range slice "phrase" "meaning" "meaning_ko" "example" "example_ko" "note" "note_ko" "by" }}{{ $text = printf "%s %s" $text ((index $e .) | default "") }}{{ end }}
+<article class="row expr" data-kind="{{ $e.type }}" data-text="{{ lower $text }}">
+<p class="expr-type"><span class="badge badge-{{ $e.type }}">{{ with $type }}{{ partial "t.html" (dict "en" .en "ko" .ko) }}{{ else }}{{ $e.type }}{{ end }}</span></p>
+<h3 class="expr-phrase" lang="en">{{ $e.phrase }}</h3>
+<p class="expr-meaning">{{ partial "t.html" (dict "en" ($e.meaning | default "") "ko" ($e.meaning_ko | default $e.meaning | default "")) }}</p>
+{{ with $e.example }}<p class="expr-example"><span lang="en">“{{ . }}”</span>{{ with $e.example_ko }}<span data-l="ko" class="expr-example-ko">{{ . }}</span>{{ end }}</p>{{ end }}
+{{ if or $e.note $e.note_ko }}<p class="expr-note">{{ partial "t.html" (dict "en" ($e.note | default $e.note_ko) "ko" ($e.note_ko | default $e.note)) }}</p>{{ end }}
+<p class="expr-source small-note">{{ with $e.by }}<span>{{ . }}</span> · {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Date.Format "2006-01-02" }} · {{ partial "ptitle.html" $p }}</a></p>
+</article>

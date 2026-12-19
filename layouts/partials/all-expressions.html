@@ -1,0 +1,7 @@
+{{/* 모든 모임 기록의 표현을 최신 모임 순으로 모아 [{e, page}] 로 돌려준다. */}}
+{{ $out := slice }}
+{{ range (where site.RegularPages "Section" "meetings").ByDate.Reverse }}
+  {{ $p := . }}
+  {{ range .Params.expressions }}{{ $out = $out | append (dict "e" . "page" $p) }}{{ end }}
+{{ end }}
+{{ return $out }}

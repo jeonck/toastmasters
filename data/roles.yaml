@@ -1,0 +1,22 @@
+# 모임 기록 front matter(roles:)의 키와 표시 이름. 순서대로 표에 나온다.
+- key: toastmaster
+  en: Toastmaster of the Day
+  ko: 사회자 (마스터)
+- key: table_topics_master
+  en: Table Topics Master
+  ko: 테이블토픽 마스터
+- key: general_evaluator
+  en: General Evaluator
+  ko: 총괄 평가자
+- key: evaluators
+  en: Evaluators
+  ko: 평가자
+- key: grammarian
+  en: Grammarian
+  ko: 문법 담당 (그래머리안)
+- key: ah_counter
+  en: Ah-Counter
+  ko: 군더더기 말 카운터
+- key: timer
+  en: Timer
+  ko: 타임키퍼

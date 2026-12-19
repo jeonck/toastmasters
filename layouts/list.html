@@ -1,0 +1,2 @@
+{{ define "main" }}<section class="list-page wrap"><p class="eyebrow">{{ if eq .Section "meetings" }}MEETING NOTES{{ else }}FORMAT{{ end }}</p><h1>{{ partial "ptitle.html" . }}</h1>{{ if .Description }}<p>{{ partial "pdesc.html" . }}</p>{{ end }}<div class="article-content">{{ .Content }}</div>{{ partial "search-form.html" . }}
+{{ if eq .Kind "taxonomy" }}{{ partial "entries.html" .Pages.ByWeight }}{{ else }}{{ partial "entries.html" .Pages.ByDate.Reverse }}{{ end }}</section>{{ end }}

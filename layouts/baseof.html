@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="title-en" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}"><meta name="title-ko" content="{{ if .IsHome }}토스트마스터즈 노트{{ else }}{{ .Params.title_ko | default .Title }} | 토스트마스터즈 노트{{ end }}">
+<script>(function(){try{var d=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tm-lang')||'ko';if(l!=='en'&&l!=='ko')l='ko';d.dataset.lang=l;d.lang=l;var t=document.querySelector('meta[name=title-'+l+']');if(t)document.title=t.content}catch(e){}})()</script>
+<link rel="stylesheet" href="{{ "site.css" | relURL }}"><link rel="stylesheet" href="{{ "portal.css" | relURL }}"><script src="{{ "lang.js" | relURL }}" defer></script></head>
+<body><a class="skip-link" href="#main">{{ partial "t.html" (dict "en" "Skip to content" "ko" "본문으로 건너뛰기") }}</a>
+<header class="site-header wrap"><a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Toastmasters Notes"><span class="brand-mark" aria-hidden="true">TM</span><span>Toastmasters Notes<span class="brand-sub">BIWEEKLY FRIDAY · ZOOM</span></span></a>
+<nav aria-label="Main"><a href="{{ (site.GetPage "/meetings").RelPermalink }}">{{ partial "t.html" (dict "en" "Meetings" "ko" "모임 기록") }}</a><a href="{{ relref . "/expressions" }}">{{ partial "t.html" (dict "en" "Expressions" "ko" "표현 은행") }}</a><a href="{{ relref . "/roles" }}">{{ partial "t.html" (dict "en" "Roles" "ko" "역할 가이드") }}</a><a href="{{ relref . "/search" }}">{{ partial "t.html" (dict "en" "Search" "ko" "검색") }}</a><a href="{{ relref . "/about" }}">{{ partial "t.html" (dict "en" "About" "ko" "안내") }}</a>
+<button id="lang-toggle" class="lang-toggle" type="button" aria-pressed="false" aria-label="Switch language / 언어 전환"><span data-lang-opt="en">EN</span><span data-lang-opt="ko">한</span></button></nav>
+<nav class="category-nav" aria-label="Formats">{{ range (site.GetPage "/formats").Pages.ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ else if in ($.GetTerms "formats") . }} aria-current="location"{{ end }}>{{ partial "ptitle.html" . }}</a>{{ end }}</nav></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="site-footer wrap"><p>{{ partial "t.html" (dict "en" "Personal learning notes from our club's Zoom meetings." "ko" "클럽 줌 모임에서 배운 내용을 정리한 개인 학습 노트입니다.") }}</p><p class="mono">HUGO / STATIC SITE</p></footer></body></html>

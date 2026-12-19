@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $meetings := (where site.RegularPages "Section" "meetings").ByDate.Reverse }}
+<section class="hero wrap"><div class="hero-copy"><p class="eyebrow">TOASTMASTERS · TABLE TOPICS · PREPARED SPEECH</p><h1><span data-l="en">Speak it.<br><span>Note it. Reuse it.</span></span><span data-l="ko">말하고,<br><span>기록하고, 다시 쓰자.</span></span></h1>
+<div class="hero-description">{{ partial "t.html" (dict "en" "Notes from our biweekly Friday Zoom meetings — who did which role, what was said, and the native-sounding phrases worth stealing." "ko" "격주 금요일 줌 모임의 기록입니다. 누가 어떤 역할을 맡았고 무슨 말이 오갔는지, 그리고 훔쳐 올 만한 원어민 표현을 모읍니다.") }}</div>
+<a class="primary-link" href="#latest">{{ partial "t.html" (dict "en" "See latest meetings ↗" "ko" "최근 모임 보기 ↗") }}</a></div>
+<aside class="stack-map"><div class="map-heading"><span class="eyebrow">MEETING LOOP</span><span class="small-note">{{ partial "t.html" (dict "en" "before · during · after" "ko" "모임 전 · 중 · 후") }}</span></div><ol>
+<li><span class="layer-index">01</span><div><strong>{{ partial "t.html" (dict "en" "Before: know your role" "ko" "전: 내 역할 알기") }}</strong><p>{{ partial "t.html" (dict "en" "Check the role guide and the topic." "ko" "역할 가이드와 주제를 미리 확인합니다.") }}</p></div></li>
+<li><span class="layer-index">02</span><div><strong>{{ partial "t.html" (dict "en" "During: capture" "ko" "중: 받아 적기") }}</strong><p>{{ partial "t.html" (dict "en" "Jot down good lines the moment you hear them." "ko" "좋은 표현은 듣는 즉시 적어 둡니다.") }}</p></div></li>
+<li><span class="layer-index">03</span><div><strong>{{ partial "t.html" (dict "en" "After: distill" "ko" "후: 추려 두기") }}</strong><p>{{ partial "t.html" (dict "en" "Move the best ones into the expression bank." "ko" "가장 쓸 만한 것을 표현 은행에 옮깁니다.") }}</p></div></li>
+</ol><p class="map-caption"><a href="{{ relref . "/roles" }}">{{ partial "t.html" (dict "en" "Read the role guide →" "ko" "역할 가이드 읽기 →") }}</a></p></aside></section>
+
+<section class="journal wrap" id="latest"><div class="section-heading"><div><p class="eyebrow">LATEST MEETINGS</p><h2>{{ partial "t.html" (dict "en" "Recent meetings." "ko" "최근 모임.") }}</h2></div><p><a href="{{ (site.GetPage "/meetings").RelPermalink }}">{{ partial "t.html" (dict "en" "All meetings →" "ko" "전체 보기 →") }}</a></p></div>
+{{ partial "entries.html" (first 3 $meetings) }}</section>
+
+{{ $all := partial "all-expressions.html" . }}
+<section class="journal wrap"><div class="section-heading"><div><p class="eyebrow">EXPRESSION BANK</p><h2>{{ partial "t.html" (dict "en" "Phrases worth stealing." "ko" "훔쳐 올 표현들.") }}</h2></div><p><a href="{{ relref . "/expressions" }}">{{ partial "t.html" (dict "en" "All expressions →" "ko" "전체 보기 →") }}</a></p></div>
+<div class="expr-grid">{{ range first 6 $all }}{{ partial "expression-card.html" . }}{{ end }}</div></section>
+{{ end }}

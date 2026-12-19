@@ -1,0 +1,19 @@
+baseURL = 'https://jeonck.github.io/toastmasters/'
+title = 'Toastmasters Notes'
+defaultContentLanguage = 'en'
+locale = 'en-US'
+publishDir = 'docs'
+disableKinds = ['RSS', 'sitemap', 'robotsTXT']
+
+# 모임 형식(테이블토픽 / 준비 스피치)으로 모임 기록을 분류한다.
+[taxonomies]
+  format = 'formats'
+
+[markup.goldmark.renderer]
+  # 영어/한글 블록(en/ko 숏코드)이 쓰는 <div data-l="..."> 를 허용한다.
+  unsafe = true
+
+[markup.tableOfContents]
+  ordered = false
+  startLevel = 2
+  endLevel = 2

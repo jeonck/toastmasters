@@ -1,0 +1,63 @@
+/* Shared portal extension; source paper/ink CSS remains byte-identical. */
+.site-header { flex-wrap: wrap; }
+.site-header .category-nav { display:flex; flex-wrap:wrap; gap:8px 18px; width:100%; border-top:1px solid var(--line); padding-top:8px; }
+.category-nav a[aria-current="page"] { color:var(--accent); font-weight:700; text-decoration:underline; }
+.article-shell > article { min-width:0; }
+.category-entry { grid-template-columns:100px minmax(0,1fr) 44px; }
+.category-select { display:block; margin:10px 0; }
+.category-select select { max-width:100%; min-height:44px; padding:7px 12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; }
+.category-select select:focus-visible,.copy-btn:focus-visible { outline:3px solid var(--warm); outline-offset:3px; }
+.result-category { font-size:.78rem; font-weight:700; color:var(--accent); }
+.prompt { margin:24px 0; border:1px solid var(--line); background:var(--surface); }
+.prompt-header,.prompt-actions { padding:12px 16px; }
+.prompt-title { margin-left:12px; font-weight:650; }
+.prompt-body { white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; margin:0; padding:16px; background:var(--paper); }
+.copy-btn { min-height:44px; padding:8px 18px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+.copy-status { margin-left:12px; }
+.callout,.skill-download { border:1px solid var(--line); padding:18px; margin:24px 0; background:var(--surface); }
+.callout-title { font-weight:700; }
+.download-actions { display:flex; flex-wrap:wrap; gap:16px; }
+.download-actions a { display:inline-flex; min-height:44px; align-items:center; }
+.reader-filter { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.reader-filter a { padding:6px 14px; min-height:44px; border:1px solid var(--line); text-decoration:none; }
+.reader-filter a[aria-current="page"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+@media(max-width:650px){.category-entry{grid-template-columns:70px minmax(0,1fr) 36px}.category-entry .mono{font-size:10px}.site-header .category-nav{gap:5px 13px}.category-nav a{font-size:.72rem}}
+@media print{.category-nav,.copy-btn{display:none}}
+
+/* ---- Toastmasters Notes additions ---- */
+[hidden]{display:none!important}
+html[data-lang="ko"] [data-l="en"],html[data-lang="en"] [data-l="ko"]{display:none!important}
+nav{align-items:center}
+.lang-toggle{display:inline-flex;min-height:36px;padding:0;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 .78rem var(--mono);cursor:pointer}
+.lang-toggle span{display:grid;place-items:center;min-width:38px;padding:0 8px}
+html[data-lang="en"] .lang-toggle [data-lang-opt="en"],html[data-lang="ko"] .lang-toggle [data-lang-opt="ko"]{background:var(--ink);color:var(--paper)}
+.lang-toggle:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.entry-meta .yr{font-size:.68rem}
+.entry-topic{margin-bottom:6px}
+.meta-line{margin:0 0 .7em;font-size:.92rem}
+.roles-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:18px 0 26px}
+.roles-table th,.roles-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.roles-table th{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.article-content [data-l] > :first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.84rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.expr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px}
+.expr{border:1px solid var(--line);background:var(--surface);padding:18px 20px}
+.expr-type{margin:0 0 6px}
+.badge{display:inline-block;padding:1px 9px;border:1px solid var(--accent);color:var(--accent);font:700 .66rem var(--mono);letter-spacing:.04em}
+.badge-great{border-color:var(--warm);color:var(--warm)}
+.badge-upgrade{border-color:var(--muted);color:var(--muted)}
+.badge-grammar{border-color:var(--ink);color:var(--ink)}
+.expr-phrase{font-size:1.2rem;line-height:1.5;letter-spacing:-.01em;margin:0 0 6px}
+.expr-meaning{margin:0 0 8px;font-size:.92rem}
+.expr-example{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
+.expr-example-ko{display:block}
+.expr-note{margin:0 0 8px;font-size:.84rem}
+.expr-source{margin:10px 0 0}
+.expr-source a{text-decoration:none}
+.meeting-expressions{margin-top:2.6em;padding-top:8px;border-top:1px solid var(--line)}
+.search-results .expr{margin-top:14px}
+@media(max-width:650px){.lang-toggle{min-height:32px}.expr-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.lang-toggle,.chips{display:none}}
