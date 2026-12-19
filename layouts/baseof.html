@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 <meta name="title-en" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}"><meta name="title-ko" content="{{ if .IsHome }}토스트마스터즈 노트{{ else }}{{ .Params.title_ko | default .Title }} | 토스트마스터즈 노트{{ end }}">
-<script>(function(){try{var d=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tm-lang')||'ko';if(l!=='en'&&l!=='ko')l='ko';d.dataset.lang=l;d.lang=l;var t=document.querySelector('meta[name=title-'+l+']');if(t)document.title=t.content}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tm-lang')||'en';if(l!=='en'&&l!=='ko')l='en';d.dataset.lang=l;d.lang=l;var t=document.querySelector('meta[name=title-'+l+']');if(t)document.title=t.content}catch(e){}})()</script>
 <link rel="stylesheet" href="{{ "site.css" | relURL }}"><link rel="stylesheet" href="{{ "portal.css" | relURL }}"><script src="{{ "lang.js" | relURL }}" defer></script></head>
 <body><a class="skip-link" href="#main">{{ partial "t.html" (dict "en" "Skip to content" "ko" "본문으로 건너뛰기") }}</a>
 <header class="site-header wrap"><a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Toastmasters Notes"><span class="brand-mark" aria-hidden="true">TM</span><span>Toastmasters Notes<span class="brand-sub">BIWEEKLY FRIDAY · ZOOM</span></span></a>

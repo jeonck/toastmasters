@@ -20,7 +20,7 @@ hugo                                 # public/ 생성 (배포는 GitHub Actions�
 python3 tests/check_site.py          # 빌드 결과 점검
 ```
 
-**두 언어 작성법:** 본문은 `{{% en %}} … {{% /en %}}` 와 `{{% ko %}} … {{% /ko %}}` 블록으로, 제목·설명은 `title`/`title_ko`, `description`/`description_ko` 로 씁니다. 표현은 front matter의 `expressions:` 에 적으면 표현 은행에 자동으로 모입니다. 기본 언어를 영어로 바꾸려면 `baseof.html` 과 `static/lang.js` 의 `'ko'` 기본값을 `'en'` 으로 바꾸세요.
+**두 언어 작성법:** 본문은 `{{% en %}} … {{% /en %}}` 와 `{{% ko %}} … {{% /ko %}}` 블록으로, 제목·설명은 `title`/`title_ko`, `description`/`description_ko` 로 씁니다. 표현은 front matter의 `expressions:` 에 적으면 표현 은행에 자동으로 모입니다. 기본 언어는 영어이며(`?lang=ko`로 한글 열기), 선택은 브라우저에 기억됩니다.
 
 `meetings/2026-12-18-sample-meeting` 은 예시(`sample: true`)이니 실제 기록을 쌓은 뒤 삭제하세요.
 

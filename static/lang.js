@@ -15,6 +15,6 @@
       var li = a.closest('li'); if (li) li.hidden = !!(w && w.dataset.l !== l);
     });
   }
-  sync(root.dataset.lang || 'ko');
+  sync(root.dataset.lang || 'en');
   if (btn) btn.addEventListener('click', function () { sync(root.dataset.lang === 'en' ? 'ko' : 'en'); });
 })();
