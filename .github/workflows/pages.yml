@@ -21,9 +21,8 @@ jobs:
       - run: python3 tests/check_privacy.py   # 개인정보가 있으면 배포 전에 실패
       - uses: peaceiris/actions-hugo@v3
         with: { hugo-version: '0.170.0' }
-      - id: pages
-        uses: actions/configure-pages@v5
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # baseURL은 hugo.toml(커스텀 도메인)을 그대로 쓴다. configure-pages의 base_url은 쓰지 않는다.
+      - run: hugo --minify
       - run: python3 tests/check_site.py && python3 tests/check_privacy.py
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
