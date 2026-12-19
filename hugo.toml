@@ -1,4 +1,4 @@
-baseURL = 'https://jeonck.github.io/toastmasters/'
+baseURL = 'https://toastmasters.metacog.co.kr/'
 title = 'Toastmasters Notes'
 defaultContentLanguage = 'en'
 locale = 'en-US'
