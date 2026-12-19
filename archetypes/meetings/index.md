@@ -33,6 +33,8 @@ expressions: []
 #    note_ko: ""
 #    by: ""                  # who said it
 ---
+# PRIVACY (public site): use only aliases listed in data/people.yaml for every name below.
+# No real names, contacts, workplaces or Zoom links. Generalise personal stories.
 
 {{ "{{% en %}}" }}
 ## Table Topics

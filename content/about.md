@@ -21,6 +21,10 @@ Fill in the front matter (roles, speakers, expressions) and write the notes unde
 ## Two languages, one file
 
 Wrap text in `{{</* en */>}}` … `{{</* /en */>}}` and the Korean twin in `ko`. The **EN / 한** switch in the header shows one language at a time and remembers your choice.
+
+## Privacy
+
+This site is public. Members appear only as aliases such as "Member A" — no real names, contact details, workplaces or Zoom links. Personal stories are generalised; only the language is kept. `python3 tests/check_privacy.py` enforces the mechanical rules before every commit.
 {{% /en %}}
 
 {{% ko %}}
@@ -39,4 +43,8 @@ front matter(역할, 발표자, 표현)를 채우고, 영어 블록과 한글 �
 ## 한 파일, 두 언어
 
 영어 글은 `{{</* en */>}}` … `{{</* /en */>}}`, 한글 짝은 `ko`로 감쌉니다. 헤더의 **EN / 한** 버튼이 한 번에 한 언어만 보여 주고, 선택을 기억합니다.
+
+## 개인정보
+
+이 사이트는 공개입니다. 회원은 "Member A" 같은 별칭으로만 등장하며, 실명·연락처·직장·줌 링크는 올리지 않습니다. 개인 사연은 일반화하고 표현만 남깁니다. `python3 tests/check_privacy.py`가 커밋 전에 기계적인 규칙을 검사합니다.
 {{% /ko %}}

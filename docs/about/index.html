@@ -38,6 +38,8 @@
 </span></span></code></pre></div><p>Fill in the front matter (roles, speakers, expressions) and write the notes under the English and Korean blocks. Run <code>hugo server</code> to preview, <code>hugo</code> to rebuild <code>docs/</code>.</p>
 <h2 id="two-languages-one-file">Two languages, one file</h2>
 <p>Wrap text in <code>{{&lt; en &gt;}}</code> … <code>{{&lt; /en &gt;}}</code> and the Korean twin in <code>ko</code>. The <strong>EN / 한</strong> switch in the header shows one language at a time and remembers your choice.</p>
+<h2 id="privacy">Privacy</h2>
+<p>This site is public. Members appear only as aliases such as &ldquo;Member A&rdquo; — no real names, contact details, workplaces or Zoom links. Personal stories are generalised; only the language is kept. <code>python3 tests/check_privacy.py</code> enforces the mechanical rules before every commit.</p>
 </div>
 <div data-l="ko" lang="ko">
 <h2 id="무엇인가요">무엇인가요</h2>
@@ -47,6 +49,8 @@
 </span></span></code></pre></div><p>front matter(역할, 발표자, 표현)를 채우고, 영어 블록과 한글 블록에 노트를 적습니다. <code>hugo server</code>로 미리 보고, <code>hugo</code>로 <code>docs/</code>를 다시 만듭니다.</p>
 <h2 id="한-파일-두-언어">한 파일, 두 언어</h2>
 <p>영어 글은 <code>{{&lt; en &gt;}}</code> … <code>{{&lt; /en &gt;}}</code>, 한글 짝은 <code>ko</code>로 감쌉니다. 헤더의 <strong>EN / 한</strong> 버튼이 한 번에 한 언어만 보여 주고, 선택을 기억합니다.</p>
+<h2 id="개인정보">개인정보</h2>
+<p>이 사이트는 공개입니다. 회원은 &ldquo;Member A&rdquo; 같은 별칭으로만 등장하며, 실명·연락처·직장·줌 링크는 올리지 않습니다. 개인 사연은 일반화하고 표현만 남깁니다. <code>python3 tests/check_privacy.py</code>가 커밋 전에 기계적인 규칙을 검사합니다.</p>
 </div>
 </div>
 
@@ -57,9 +61,11 @@
     <li><a href="#what-this-is">What this is</a></li>
     <li><a href="#add-a-meeting">Add a meeting</a></li>
     <li><a href="#two-languages-one-file">Two languages, one file</a></li>
+    <li><a href="#privacy">Privacy</a></li>
     <li><a href="#무엇인가요">무엇인가요</a></li>
     <li><a href="#모임-추가하기">모임 추가하기</a></li>
     <li><a href="#한-파일-두-언어">한 파일, 두 언어</a></li>
+    <li><a href="#개인정보">개인정보</a></li>
   </ul>
 </nav></details></aside></div></main>
 <footer class="site-footer wrap"><p><span data-l="en">Personal learning notes from our club&#39;s Zoom meetings.</span><span data-l="ko">클럽 줌 모임에서 배운 내용을 정리한 개인 학습 노트입니다.</span>
