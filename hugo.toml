@@ -2,7 +2,6 @@ baseURL = 'https://jeonck.github.io/toastmasters/'
 title = 'Toastmasters Notes'
 defaultContentLanguage = 'en'
 locale = 'en-US'
-publishDir = 'docs'
 disableKinds = ['RSS', 'sitemap', 'robotsTXT']
 
 # 모임 형식(테이블토픽 / 준비 스피치)으로 모임 기록을 분류한다.

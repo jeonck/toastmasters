@@ -16,7 +16,7 @@ Hugo 정적 사이트 (`jeonck/aws-sol-arch` 뼈대 기반 · based on that skel
 ```sh
 hugo new meetings/2026-01-02-topic   # 새 모임 기록
 hugo server                          # 미리 보기
-hugo                                 # docs/ 생성 (GitHub Pages: main:/docs)
+hugo                                 # public/ 생성 (배포는 GitHub Actions가 자동으로)
 python3 tests/check_site.py          # 빌드 결과 점검
 ```
 

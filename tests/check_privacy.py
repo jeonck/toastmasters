@@ -1,9 +1,10 @@
 """Privacy guardrail for a PUBLIC repo. Fails if personal data is about to be published.
 
-Checks content/, data/, layouts/, static/, README and the built docs/:
+Checks content/, data/, layouts/, static/, README and the built public/:
   - emails, phone numbers, Korean resident numbers, card-like numbers
   - Zoom / Meet / Teams meeting links, meeting IDs and passcodes
   - API keys / tokens / private keys
+  - local input/blocklist.txt (real names, places, orgs; never committed) found anywhere in content or docs
   - names in roles / speakers / expressions.by that are not registered aliases (data/people.yaml)
 Run:  python3 tests/check_privacy.py      (also runs as the pre-commit hook and in CI)
 """
@@ -12,7 +13,7 @@ import re, sys
 import yaml
 
 root = Path(__file__).resolve().parents[1]
-SCAN = ['content', 'data', 'layouts', 'archetypes', 'static', 'docs', 'README.md']
+SCAN = ['content', 'data', 'layouts', 'archetypes', 'static', 'public', 'README.md']
 EXT = {'.md', '.html', '.yaml', '.yml', '.toml', '.js', '.css', '.txt'}
 RULES = {
     'email address': r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+',
@@ -59,6 +60,16 @@ for f in sorted((root / 'content').rglob('*.md')):
     for n in names(yaml.safe_load(m.group(1)) or {}):
         if n and n not in allowed:
             problems.append(f'{f.relative_to(root)}: name {n!r} is not an alias registered in data/people.yaml')
+
+# Optional local blocklist: real names / places / orgs that must never appear (input/ is gitignored).
+bl = root / 'input/blocklist.txt'
+if bl.exists():
+    terms = [t.strip() for t in bl.read_text().splitlines() if t.strip() and not t.startswith('#')]
+    for f in files():
+        text = f.read_text(errors='ignore')
+        for t in terms:
+            for m in re.finditer(r'(?<![\w])' + re.escape(t) + r'(?![\w])', text, re.I):
+                problems.append(f'{f.relative_to(root)}:{text.count(chr(10), 0, m.start()) + 1}: blocklisted term {t!r}')
 
 if problems:
     print('PRIVACY CHECK FAILED — remove or anonymise before publishing:\n')

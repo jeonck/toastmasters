@@ -1,4 +1,7 @@
 # 모임 기록 front matter(roles:)의 키와 표시 이름. 순서대로 표에 나온다.
+- key: presiding_officer
+  en: Presiding Officer
+  ko: 회의 주재자
 - key: toastmaster
   en: Toastmaster of the Day
   ko: 사회자 (마스터)
@@ -20,3 +23,6 @@
 - key: timer
   en: Timer
   ko: 타임키퍼
+- key: vote_counter
+  en: Vote Counter
+  ko: 투표 집계자

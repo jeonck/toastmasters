@@ -1,7 +1,7 @@
-"""Run after `hugo`: sanity-check the built site in docs/."""
+"""Run after `hugo`: sanity-check the built site in public/."""
 from pathlib import Path
 import re
-site = Path(__file__).resolve().parents[1] / 'docs'
+site = Path(__file__).resolve().parents[1] / 'public'
 home = (site / 'index.html').read_text()
 for cls in ('hero wrap', 'lang-toggle', 'category-nav', 'entry-body', 'expr-grid'):
     assert cls in home, f'missing on home: {cls}'

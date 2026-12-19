@@ -37,37 +37,53 @@ expressions: []
 # No real names, contacts, workplaces or Zoom links. Generalise personal stories.
 
 {{ "{{% en %}}" }}
+## At a glance
+
+## Running order
+
+| Part | Who | Notes |
+|---|---|---|
+
+## Theme thought
+
+## How the supporting roles explained themselves
+
+## Prepared speech
+
+## Evaluation (commend – recommend – commend)
+
 ## Table Topics
 
-- **Question / answered by / takeaway:**
-
-## Prepared speeches
-
-- **Speaker – title:**
-  - What worked:
-  - Evaluator's feedback:
+| # | Question | Gist of the answer |
+|---|---|---|
 
 ## Grammarian's report
 
-## Ah-Counter & Timer
-
-## My own speaking — what I said, and a better version
+## Club business
 {{ "{{% /en %}}" }}
 
 {{ "{{% ko %}}" }}
-## 테이블토픽
+## 한눈에 보기
 
-- **질문 / 답변자 / 배운 점:**
+## 진행 순서
+
+| 순서 | 담당 | 메모 |
+|---|---|---|
+
+## 주제 한마디
+
+## 보조 역할 소개
 
 ## 준비 스피치
 
-- **발표자 – 제목:**
-  - 좋았던 점:
-  - 평가자 피드백:
+## 평가 (칭찬 – 제안 – 칭찬)
+
+## 테이블토픽
+
+| # | 질문 | 답변 요지 |
+|---|---|---|
 
 ## 그래머리안 보고
 
-## 군더더기 말 카운터 · 타임키퍼
-
-## 내 발표 — 내가 한 말, 그리고 더 나은 표현
+## 클럽 공지
 {{ "{{% /ko %}}" }}

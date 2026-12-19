@@ -39,6 +39,14 @@ Counts filler words and sounds (*um, uh, like, you know, so…*) and reports who
 ## Timer
 
 Shows green, yellow and red cards and reports who stayed within time. *Write down:* each speaker's actual time versus the target.
+
+## Vote Counter
+
+Collects and counts votes for Best Speaker, Best Table Topics Speaker, Best Evaluator and, in some clubs, the "big three" (Toastmaster, Table Topics Master, General Evaluator). Votes only to break a tie. *Write down:* the categories voted on and how the voting was run.
+
+## Presiding Officer
+
+Opens the meeting, welcomes everyone, hands over to the Toastmaster and closes the meeting with announcements. *Write down:* club business and date changes.
 {{% /en %}}
 
 {{% ko %}}
@@ -75,4 +83,12 @@ Shows green, yellow and red cards and reports who stayed within time. *Write dow
 ## 타임키퍼 (Timer)
 
 초록·노랑·빨강 카드를 보여 주고 시간 안에 마친 사람을 보고합니다. *적어 둘 것:* 발표자별 목표 시간 대비 실제 시간.
+
+## 투표 집계자 (Vote Counter)
+
+최고 발표자, 최고 테이블토픽 답변자, 최고 평가자, 클럽에 따라서는 "빅 3"(사회자·테이블토픽 마스터·총괄 평가자)에 대한 표를 모아 셉니다. 동점일 때만 직접 투표합니다. *적어 둘 것:* 투표 항목과 진행 방식.
+
+## 회의 주재자 (Presiding Officer)
+
+회의를 열고 환영 인사를 한 뒤 사회자에게 넘기고, 마지막에 공지와 함께 회의를 닫습니다. *적어 둘 것:* 클럽 공지와 일정 변경.
 {{% /ko %}}

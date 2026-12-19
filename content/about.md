@@ -16,7 +16,7 @@ A personal notebook for our biweekly Friday Toastmasters meetings on Zoom. Each 
 hugo new meetings/2026-01-02-new-year-goals
 ```
 
-Fill in the front matter (roles, speakers, expressions) and write the notes under the English and Korean blocks. Run `hugo server` to preview, `hugo` to rebuild `docs/`.
+Fill in the front matter (roles, speakers, expressions) and write the notes under the English and Korean blocks. Run `hugo server` to preview, `hugo` to build `public/` (GitHub Actions deploys on every push to main).
 
 ## Two languages, one file
 
@@ -38,7 +38,7 @@ This site is public. Members appear only as aliases such as "Member A" — no re
 hugo new meetings/2026-01-02-new-year-goals
 ```
 
-front matter(역할, 발표자, 표현)를 채우고, 영어 블록과 한글 블록에 노트를 적습니다. `hugo server`로 미리 보고, `hugo`로 `docs/`를 다시 만듭니다.
+front matter(역할, 발표자, 표현)를 채우고, 영어 블록과 한글 블록에 노트를 적습니다. `hugo server`로 미리 보고, `hugo`로 `public/`을 만듭니다(배포는 푸시하면 GitHub Actions가 자동으로 합니다).
 
 ## 한 파일, 두 언어
 

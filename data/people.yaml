@@ -1,7 +1,7 @@
 # 공개 사이트에는 실명 대신 여기 등록한 별칭(alias)만 쓴다.
 # front matter의 roles / speakers / expressions.by 에 적는 이름은 이 목록에 있어야 한다.
-# 별칭과 실제 사람의 대응표는 이 저장소에 두지 말고 본인만 따로 보관한다.
-- Sample
+# Member A, B, C…는 "한 모임 안에서만" 의미가 있다(등장 순서대로 부여). 모임이 바뀌면 다시 A부터 쓰고,
+# 별칭과 실제 사람의 대응표는 어디에도 저장하지 않는다.
 - Member A
 - Member B
 - Member C
@@ -11,3 +11,19 @@
 - Member G
 - Member H
 - Member I
+- Member J
+- Member K
+- Member L
+# 발언 출처를 역할로 표시할 때 (표현의 by:)
+- Presiding Officer
+- Toastmaster
+- Table Topics Master
+- Table Topics Speaker
+- General Evaluator
+- Evaluator
+- Grammarian
+- Timer
+- Vote Counter
+- Ah-Counter
+- Speaker
+- Guest
