@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $meetings := (where site.RegularPages "Section" "meetings").ByDate.Reverse }}
-<section class="hero wrap"><div class="hero-copy"><p class="eyebrow">TOASTMASTERS · TABLE TOPICS · PREPARED SPEECH</p><h1><span data-l="en">Speak it.<br><span>Note it. Reuse it.</span></span><span data-l="ko">말하고,<br><span>기록하고, 다시 쓰자.</span></span></h1>
-<div class="hero-description">{{ partial "t.html" (dict "en" "Notes from our biweekly Friday Zoom meetings — who did which role, what was said, and the native-sounding phrases worth stealing." "ko" "격주 금요일 줌 모임의 기록입니다. 누가 어떤 역할을 맡았고 무슨 말이 오갔는지, 그리고 훔쳐 올 만한 원어민 표현을 모읍니다.") }}</div>
+<section class="hero wrap"><div class="hero-copy"><p class="eyebrow">TOASTMASTERS · TABLE TOPICS · PREPARED SPEECH</p><h1><span data-l="en">Speak. Listen.<br><span>Grow.</span></span><span data-l="ko">말하고, 듣고,<br><span>성장하자.</span></span></h1>
+<div class="hero-description">{{ partial "t.html" (dict "en" "Notes from our biweekly Friday Zoom meetings — which roles were played, what was said, and the native-sounding phrases worth borrowing and making your own." "ko" "격주 금요일 줌 모임의 기록입니다. 어떤 역할이 있었고 무슨 말이 오갔는지, 그리고 빌려 와서 내 것으로 만들 만한 원어민 표현을 모읍니다.") }}</div>
 <a class="primary-link" href="#latest">{{ partial "t.html" (dict "en" "See latest meetings ↗" "ko" "최근 모임 보기 ↗") }}</a></div>
 <aside class="stack-map"><div class="map-heading"><span class="eyebrow">MEETING LOOP</span><span class="small-note">{{ partial "t.html" (dict "en" "before · during · after" "ko" "모임 전 · 중 · 후") }}</span></div><ol>
 <li><span class="layer-index">01</span><div><strong>{{ partial "t.html" (dict "en" "Before: know your role" "ko" "전: 내 역할 알기") }}</strong><p>{{ partial "t.html" (dict "en" "Check the role guide and the topic." "ko" "역할 가이드와 주제를 미리 확인합니다.") }}</p></div></li>
