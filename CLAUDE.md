@@ -11,9 +11,16 @@
 5. **페이지 만들기:** `hugo new meetings/YYYY-MM-DD-slug` 후 아래 구성으로 채운다. 날짜가 스크립트에 없으면 추정하고 사용자에게 알린다. 영어 블록이 기준이고 한글 블록은 같은 내용의 번역.
    - front matter: `title/title_ko`, `description/description_ko`, `formats`, `theme`, `word_of_the_day`, `roles`, `speakers`, `expressions`
    - 본문 섹션(영어/한글 쌍): At a glance · Running order(표) · Theme thought · Role explanations · Prepared speech(구조·핵심) · Evaluation(commend–recommend–commend) · Table Topics(질문/요지 표, 시간) · Grammarian's report · Club business
-6. **표현 은행:** 스크립트를 **처음부터 끝까지 한 줄씩 훑어** 구동사·숙어·연어·관용 표현·구어체 뉘앙스·모임 용어·STT 오기(예: cruise→cruse)를 빠짐없이 후보로 뽑은 뒤 추린다. 한 모임에 보통 **35~45개**. 사용자가 표현 목록을 따로 주면 현재 `expressions:`와 대조해 빠진 것만 추가하고, 이미 있는 것·사용자 목록의 부정확한 설명(예: *That said and done*)은 짚어 준다. 유형은 native|great|upgrade|grammar|term(모임 용어). 예문은 스크립트에서 군더더기를 걷어낸 문장, 개인정보 없는 것만. 비원어민 화자의 실수는 **개인에게 귀속시키지 말고** `by` 없이 grammar/upgrade로.
-7. **검증:** `hugo` → `python3 tests/check_site.py` → `python3 tests/check_privacy.py` 모두 통과해야 커밋.
-8. 사용자에게 알린다: 추정한 날짜, 일반화·삭제한 개인 정보, 표현 개수.
+6. **표현 은행 — 누락 방지 절차(순서대로, 건너뛰지 않는다):**
+   1. **범위는 넓게.** 사용자의 목적은 "훌륭한 표현·원어민 표현 관리"이고 학습자가 놓치기 쉬운 것 전부다: 구동사·숙어·연어(collocation)·관용 표현·구어체 뉘앙스·**모임 용어**(presiding officer, call to order …)·평소 안 쓰는 단어(lapse, endorse, accost …)·**STT 오기 복원**(cruise→cruse, a cost→accosted). "훔칠 만한 멋진 문장"만 고르지 않는다.
+   2. **기계적 전수 훑기.** `python3 tools/sweep.py input/script.txt` 를 돌리고, 표시된 **모든 줄**을 처리한다. 그다음 스크립트를 **한 번 더 처음부터 끝까지 직접** 읽는다(스윕이 못 잡는 `split a cab` 같은 연어가 있다). 기억이나 인상에 의존해 "하이라이트"를 고르지 않는다.
+   3. **후보 장부.** 채택할 것은 `input/candidates.txt`(한 줄에 하나), 뺄 것은 `input/skipped.txt`(`표현 | 이유`)에 적는다. 장부에 없는 판단은 없다.
+   4. **개인정보는 표현을 빼는 이유가 아니다.** 표현은 살리고 예문만 익명화·일반화한다(예: LinkedIn 추천 → "Several colleagues endorsed him…"). 뺄 수 있는 것은 오직 언어적 가치가 없는 것뿐.
+   5. **양:** 보통 한 모임 **35~45개**. 20개 안팎이면 훑기가 부족했다는 신호이니 다시 본다.
+   6. 사용자가 표현 목록을 따로 주면 현재 `expressions:`와 대조해 빠진 것만 추가하고, 이미 있는 것은 "있음"으로 알리며, 목록의 부정확한 설명(예: *That said and done*)은 짚어 준다.
+   7. 유형은 native|great|upgrade|grammar|term. 예문은 스크립트에서 군더더기를 걷어낸 문장. 비원어민 화자의 실수는 **개인에게 귀속시키지 말고** `by` 없이 grammar/upgrade로.
+7. **검증:** `hugo` → `python3 tests/check_site.py` → `python3 tests/check_privacy.py` → `python3 tests/check_coverage.py content/meetings/<폴더>` 모두 통과해야 커밋. (커버리지 검사는 `input/candidates.txt`가 있을 때만 동작한다.)
+8. 사용자에게 알린다: 추정한 날짜, 일반화·삭제한 개인 정보, 표현 개수, **뺀 후보와 이유**.
 
 ## 기타
 - Hugo 0.170.0. 빌드 결과 `public/`은 커밋하지 않는다.
