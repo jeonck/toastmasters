@@ -61,3 +61,4 @@ html[data-lang="en"] .lang-toggle [data-lang-opt="en"],html[data-lang="ko"] .lan
 .search-results .expr{margin-top:14px}
 @media(max-width:650px){.lang-toggle{min-height:32px}.expr-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.lang-toggle,.chips{display:none}}
+.badge-term{border-color:var(--muted);color:var(--ink);background:var(--paper)}

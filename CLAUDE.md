@@ -11,7 +11,7 @@
 5. **페이지 만들기:** `hugo new meetings/YYYY-MM-DD-slug` 후 아래 구성으로 채운다. 날짜가 스크립트에 없으면 추정하고 사용자에게 알린다. 영어 블록이 기준이고 한글 블록은 같은 내용의 번역.
    - front matter: `title/title_ko`, `description/description_ko`, `formats`, `theme`, `word_of_the_day`, `roles`, `speakers`, `expressions`
    - 본문 섹션(영어/한글 쌍): At a glance · Running order(표) · Theme thought · Role explanations · Prepared speech(구조·핵심) · Evaluation(commend–recommend–commend) · Table Topics(질문/요지 표, 시간) · Grammarian's report · Club business
-6. **표현 은행:** 원어민다운 표현·훌륭한 표현·더 나은 표현·문법 교정을 `expressions:`에 15~20개. `type`은 native|great|upgrade|grammar. 예문은 스크립트에서 군더더기를 걷어낸 문장, 개인정보 없는 것만. 비원어민 화자의 실수는 **개인에게 귀속시키지 말고** `by` 없이 grammar/upgrade로.
+6. **표현 은행:** 스크립트를 **처음부터 끝까지 한 줄씩 훑어** 구동사·숙어·연어·관용 표현·구어체 뉘앙스·모임 용어·STT 오기(예: cruise→cruse)를 빠짐없이 후보로 뽑은 뒤 추린다. 한 모임에 보통 **35~45개**. 사용자가 표현 목록을 따로 주면 현재 `expressions:`와 대조해 빠진 것만 추가하고, 이미 있는 것·사용자 목록의 부정확한 설명(예: *That said and done*)은 짚어 준다. 유형은 native|great|upgrade|grammar|term(모임 용어). 예문은 스크립트에서 군더더기를 걷어낸 문장, 개인정보 없는 것만. 비원어민 화자의 실수는 **개인에게 귀속시키지 말고** `by` 없이 grammar/upgrade로.
 7. **검증:** `hugo` → `python3 tests/check_site.py` → `python3 tests/check_privacy.py` 모두 통과해야 커밋.
 8. 사용자에게 알린다: 추정한 날짜, 일반화·삭제한 개인 정보, 표현 개수.
 
